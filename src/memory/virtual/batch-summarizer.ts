@@ -323,9 +323,13 @@ export class BatchSummarizer {
 
       // --- Freshness check ---
       // Pages modified externally during the batch need re-summarization before swap.
-      // Compare current mtime against the mtime recorded after our own writes.
+      // Compare current mtime AND content hash against what we wrote (since Linux/Bun utimesSync can truncate ms!).
       const freshPages = allPageIds.filter(id => {
         if (!completedSet.has(id)) return false;
+        const curPage = loadPageFile(pagesDir, id);
+        if (curPage && manifest.hashes[id] && contentHash(curPage.content) !== manifest.hashes[id]) {
+          return true;
+        }
         const currentMtime = pageFileMtime(pagesDir, id);
         const ourMtime = writtenMtimes.get(id);
         // If we wrote this page, only flag if mtime changed since our write (external modification)

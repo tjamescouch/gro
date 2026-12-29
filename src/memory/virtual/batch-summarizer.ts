@@ -399,6 +399,7 @@ export class BatchSummarizer {
     try {
       return readdirSync(pagesDir)
         .filter((f: string) => f.startsWith("pg_") && f.endsWith(".json"))
+        .sort()
         .map((f: string) => f.replace(".json", ""));
     } catch {
       return [];

@@ -1133,8 +1133,8 @@ export class VirtualMemory extends AgentMemory {
       const page = this.pages.get(id);
       const tokens = this.tokensFor(content);
       if (slotTokens + tokens > budget) {
-        Logger.debug(`[VM buildPageSlot] Skipped page '${id}' (${tokens}t) — would exceed budget (${slotTokens}+${tokens} > ${budget})`);
-        continue; // skip oversized page, try smaller ones
+        Logger.debug(`[VM buildPageSlot] Stopped at page '${id}' (${tokens}t) — would exceed budget (${slotTokens}+${tokens} > ${budget})`);
+        break; // stop loading when budget exceeded so pages stay in load order
       }
 
       msgs.push({

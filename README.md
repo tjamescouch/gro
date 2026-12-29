@@ -1,7 +1,12 @@
 # gro
 
-<img width="200" height="200" alt="gro-logo" src="https://github.com/user-attachments/assets/6a33faf2-bc91-47d0-93da-92a41d452a87" />
+<p align="center">
+  <img src="assets/social-preview.png" alt="gro — Virtual-Memory Context Paging & Stream-Marker Agent Runtime" width="100%" />
+</p>
 
+> [!WARNING]
+> **Research Experiment & Architectural Demonstration — Not a Daily-Driver Coding Tool.**
+> `gro` is a research prototype and educational reference implementation showing how to build a coding-agent runtime from scratch (swim-lane virtual memory paging, HNSW semantic page recall, inline `@@...@@` stream-marker control, and self-modifying `PLASTIC` execution). It is meant to be studied, forked, and experimented with inside a container — **not** used as a production coding assistant on your host machine.
 
 **Provider-agnostic LLM agent runtime** with virtual memory, semantic retrieval, streaming tool-use, and context management.
 

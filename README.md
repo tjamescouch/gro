@@ -1,4 +1,18 @@
-# gro
+# gro (Deprecated → [`ocontext`](https://github.com/tjamescouch/ocontext))
+
+> [!CAUTION]
+> **DEPRECATED & ARCHIVED — Superseded by [`ocontext`](https://github.com/tjamescouch/ocontext).**  
+> `gro` was a 22,011-LOC research testbed for virtual-memory agent context. It has been retired in favor of **[`ocontext`](https://github.com/tjamescouch/ocontext)**—a zero-dependency MCP context extension separating an **append-only KV Cache prefix** (100% Transformer KV-cache hit rate) from an **editable tail Scratchpad** and **lossless demand-paged disk slabs**.
+>
+> **Why `gro` was killed (full forensic teardown in [`POSTMORTEM.md`](./POSTMORTEM.md)):**
+> 1. **KV Prefix Cache Self-Own (`anthropic.ts:457`, `sensory-memory.ts:424`):** Polling wall-clock & spend telemetry into `system[2]` with `cache_control: ephemeral` on every turn paid a 25% cache-write penalty for a 0% hit rate and invalidated **100% of the downstream `messages` KV prefix cache** on every single turn.
+> 2. **Swim-Lane Referential Breakage (`virtual-memory.ts:54`):** Compacting `assistant` and `tool` roles on independent budgets orphaned `tool_use`/`tool_result` pairs instead of paging causal turn episodes.
+> 3. **In-Band `stdout` Control Plane (`stream-markers.ts:74, 357`):** 23 `@@...@@` opcodes mixed process reboots, model routing, MMU paging, and VTuber avatar weights in the untrusted text stream—where multi-chunk markdown code fences bypassed `maskCodeSpans()` and fired live markers.
+> 4. **Security & Monolith Bloat:** 4,675 LOC concentrated in two god-files (`main.ts` + `virtual-memory.ts`), 6 competing memory prototypes in `src/`, unvalidated `@@ref@@` path joins, a 3-item hardcoded tool approval blocklist, and `execSync` event-loop freezes.
+>
+> Read **[`POSTMORTEM.md`](./POSTMORTEM.md)** for the complete line-by-line postmortem, and use **[`tjamescouch/ocontext`](https://github.com/tjamescouch/ocontext)** going forward.
+
+---
 
 <p align="center">
   <img src="assets/social-preview.png" alt="gro — Virtual-Memory Context Paging & Stream-Marker Agent Runtime" width="100%" />
